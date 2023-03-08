@@ -19,3 +19,6 @@ Currently WaFoVe uses these tools in it's processes:
 Other optional tools that WaFoVe supports are:
 * Gtkwave: Gtkwave can be used to view the waveforms created by Iverilog to visualize how well the process worked
 * Vivado: Vivado can also be used to compare a design with gtkwave's visualization. Since Vivado only shows the testbench and doesn't analyze the VCD file, it can be used as a point of verification that the VCD file simulates the testbench perfectly.
+
+## How accurate are WaFoVe's test benches?
+Currently, WaFoVe's test benches are completely random. As such, they may not raise all IO's in a design. To accommodate this issue, WaFoVe reports on if any of the IOs were not raised in the output folder with two text file. These text files can be expanded upon using `-a` or `--allSignals`, which will allow all signals of the design checked for whether they are raised rather than only checking the IOs. WaFoVe also has a flag `-s` or `--seed` that can be used to signify a seed that the test bench's random function should base itself off of.
