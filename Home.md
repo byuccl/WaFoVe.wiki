@@ -1,1 +1,21 @@
-Welcome to the WaFoVe wiki!
+## What is WaFoVe?
+WaFoVe: A Waveform Verification tool. In other words, a tool used to confirm that two Verilog designs are equivalent through analyzing their waveforms.
+
+## How does WaFoVe work?
+WaFoVe follows a simple process:
+1. WaFoVe begins with 2 netlists of the same design and, using Spydrnet, parses them for all of their IOs
+2. WaFoVE then takes this data and creates a randomized testbench for the two designs.
+3. Once this testbench has been created, a simulation of the testbench is dumped using Iverilog into a VCD file.
+4. The VCD files of the two designs are then logically compared to confirm that all IOs respond the same way.
+Equivalence is then determined based upon whether or not the IOs respond exactly the same way. If they respond differently at any point, the designs are not considered to be equivalent.
+![image](https://user-images.githubusercontent.com/77412657/223737626-f9ca7a79-d84e-4c83-aade-3ea85be21047.png)
+
+## What tools does WaFoVe rely on?
+Currently WaFoVe uses these tools in it's processes:
+* Spydrnet: Spydrnet is used to analyze the IO's in a design and compile all of them into one array.
+* IVerilog: Icarus Verilog is used in the compilation of a design's testbench and netlist into a VCD file.
+* Yosys: A technology library file from Yosys is used by IVerilog in it's compilation process (_cells_sim.v_).
+
+Other optional tools that WaFoVe supports are:
+* Gtkwave: Gtkwave can be used to view the waveforms created by Iverilog to visualize how well the process worked
+* Vivado: Vivado can also be used to compare a design with gtkwave's visualization. Since Vivado only shows the testbench and doesn't analyze the VCD file, it can be used as a point of verification that the VCD file simulates the testbench perfectly.
