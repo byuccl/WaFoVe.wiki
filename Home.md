@@ -26,7 +26,7 @@ Currently, WaFoVe's test benches are completely random and run a default of 100 
 ## Will WaFoVe delete test results after usage?
 To prevent users from accidentally deleting the results of an experiment, WaFoVe expects a `--newTests` flag before it will delete the old files in an output folder. The user can specify a different output folder as well by using the `--base` flag. 
 
-##Does WaFoVe support other tech libraries aside from Yosys' Xilinx library?
+## Does WaFoVe support other tech libraries aside from Yosys' Xilinx library?
 Yes, and any other tech libraries can be specified using the command `--tech` 
 
 ## How do I use gtkwave with WaFoVe?
